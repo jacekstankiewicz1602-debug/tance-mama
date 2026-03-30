@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEKCJE TAŃCA | Luksusowa Szkoła Tańca</title>
+    <!-- Główne Fonty -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Zmienne i reset */
+        :root {
+            --bg-color: #FAFAFA;
+            --gold: #D4AF37;
+            --black: #1A1A1A;
+            --white: #FFFFFF;
+            --gray: #777777;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(250, 250, 250, 0.95);
+            height: 80px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+
+        #logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            user-select: none;
+            transition: var(--transition);
+        }
+
+        #logo:hover {
+            color: var(--gold);
+        }
+
+        /* Sekcje */
+        section {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HERO SECTION */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: var(--gray);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-images {
+            flex: 1;
+            position: relative;
+            height: 80%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-placeholder {
+            background: #eee;
+            position: absolute;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .img-1 {
+            width: 300px;
+            height: 450px;
+            top: 0;
+            right: 0;
+            background-image: url('ballroom.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(1.1);
+        }
+
+        .img-2 {
+            width: 250px;
+            height: 350px;
+            bottom: 50px;
+            right: 200px;
+            background-image: url('ballet.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            opacity: 0;
+            transform: scale(1.1);
+        }
+
+        /* PRZYCISK */
+        .btn-gold {
+            display: inline-block;
+            padding: 22px 50px;
+            background-color: var(--gold);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+            opacity: 0;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.4);
+            background-color: #c09e30;
+        }
+
+        /* SEKCJA CENY */
+        #price-section {
+            text-align: center;
+            background-color: var(--white);
+            margin: 80px auto;
+            border-radius: 2px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.02);
+            padding: 100px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .price-label {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .price-display {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 15vw, 8rem);
+            color: var(--gold);
+            font-weight: 700;
+            margin: 20px 0;
+            display: block;
+        }
+
+        .currency {
+            font-size: 2rem;
+            margin-left: 10px;
+        }
+
+        /* FORMULARZ */
+        #registration {
+            max-width: 800px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        .form-group input {
+            padding: 15px 0;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #ddd;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-bottom-color: var(--gold);
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .submit-container {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        /* MODAL ADMINA */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.98);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 1000px;
+            background: var(--white);
+            color: var(--black);
+            padding: 60px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--black);
+        }
+
+        /* LOGIN FORM */
+        #admin-login {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        #admin-login h2 {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* ADMIN TABLE */
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-table th {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        /* TOGGLE SWITCH */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--gold);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 100px 20px 40px;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .social-links {
+            margin-bottom: 40px;
+        }
+
+        .social-link {
+            display: inline-block;
+            margin: 0 15px;
+            color: var(--black);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            color: var(--gray);
+            letter-spacing: 1px;
+        }
+
+        /* RWD */
+        @media (max-width: 768px) {
+            #hero {
+                flex-direction: column;
+                text-align: center;
+                height: auto;
+                padding-top: 150px;
+                padding-bottom: 100px;
+            }
+            .hero-images {
+                display: none;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .modal-content {
+                padding: 30px;
+            }
+            .admin-table {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nawigacja -->
+    <nav id="navbar">
+        <div id="logo">LEKCJE TAŃCA</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">Gdzie elegancja spotyka pasję</p>
+            <h1 class="hero-title">LEKCJE<br>TAŃCA</h1>
+            <a href="#registration" class="btn-gold">DOŁĄCZ DO SESJI</a>
+        </div>
+        <div class="hero-images">
+            <div class="img-placeholder img-1 shadow-reveal" style="transition-delay: 0.2s"></div>
+            <div class="img-placeholder img-2 shadow-reveal" style="transition-delay: 0.4s"></div>
+        </div>
+    </section>
+
+    <!-- Sekcja Cena -->
+    <section id="price-section">
+        <p class="price-label">Aktualny koszt udziału na osobę</p>
+        <span class="price-display" id="price-counter">500 <span class="currency">PLN</span></span>
+    </section>
+
+    <!-- Rejestracja -->
+    <section id="registration">
+        <div class="section-header">
+            <h2>Zarezerwuj miejsce</h2>
+            <p>Wypełnij formularz, aby dołączyć do elitarnej grupy tancerzy.</p>
+        </div>
+        <form id="dance-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fname">Imię</label>
+                    <input type="text" id="fname" name="firstName" required placeholder="np. Jan">
+                </div>
+                <div class="form-group">
+                    <label for="lname">Nazwisko</label>
+                    <input type="text" id="lname" name="lastName" required placeholder="np. Kowalski">
+                </div>
+                <div class="form-group full-width">
+                    <label for="phone">Telefon</label>
+                    <input type="tel" id="phone" name="phone" required pattern="[0-9]{9,15}" placeholder="np. 500 600 700">
+                </div>
+                <div class="form-group full-width">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="np. mail@kontakt.pl">
+                </div>
+            </div>
+            <div class="submit-container">
+                <button type="submit" class="btn-gold" style="opacity: 1; display: inline-block;">WYŚLIJ ZGŁOSZENIE</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#" class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">YouTube</a>
+        </div>
+        <p class="copyright">&copy; 2024 LEKCJE TAŃCA. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <!-- Modal Admina -->
+    <div class="modal-overlay" id="admin-modal">
+        <div class="modal-content">
+            <div class="close-modal" id="close-modal">&times;</div>
+            
+            <!-- Login -->
+            <div id="login-container">
+                <form id="admin-login">
+                    <h2>Panel Administracyjny</h2>
+                    <div class="form-group full-width" style="margin-bottom: 20px;">
+                        <label>E-mail</label>
+                        <input type="email" id="admin-email" required>
+                    </div>
+                    <div class="form-group full-width" style="margin-bottom: 30px;">
+                        <label>Hasło</label>
+                        <input type="password" id="admin-pass" required>
+                    </div>
+                    <div class="submit-container">
+                        <button type="submit" class="btn-gold" style="opacity: 1;">ZALOGUJ</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="admin-dashboard" id="admin-dashboard">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2>Lista Zgłoszeń</h2>
+                    <button id="clear-all-btn" class="btn-gold" style="background: #e74c3c; padding: 10px 20px; font-size: 0.7rem; opacity: 1;">WYCZYŚĆ LISTĘ</button>
+                </div>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Użytkownik</th>
+                            <th>Kontakt</th>
+                            <th>Status (Aktywny)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissions-tbody">
+                        <!-- Generowane przez JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- KONFIGURACJA ---
+        const BASE_PRICE = 500;
+        const STORAGE_KEY = 'dance_submissions';
+        const SECRET_CREDS = { email: 'tyborska@o2.pl', pass: 'Marykarta1?' };
+
+        // --- ZMIENNE STANU ---
+        let submissions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let logoClicks = 0;
+        let lastClickTime = 0;
+
+        // --- ELEMENTY DOM ---
+        const logo = document.getElementById('logo');
+        const adminModal = document.getElementById('admin-modal');
+        const closeModal = document.getElementById('close-modal');
+        const adminLoginForm = document.getElementById('admin-login');
+        const loginContainer = document.getElementById('login-container');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const submissionsTbody = document.getElementById('submissions-tbody');
+        const danceForm = document.getElementById('dance-form');
+        const priceCounter = document.getElementById('price-counter');
+        const navbar = document.getElementById('navbar');
+
+        // --- LOGIKA BIZNESOWA ---
+
+        // Inicjalizacja ceny
+        function renderPrice() {
+            const activeCount = submissions.filter(s => s.active).length;
+            const finalPrice = activeCount > 0 ? (BASE_PRICE / activeCount).toFixed(2) : BASE_PRICE.toFixed(2);
+            
+            // Animacja przeskoku liczby
+            const current = parseFloat(priceCounter.innerText);
+            animateValue(priceCounter, current, finalPrice, 1000);
+        }
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const val = progress * (end - start) + start;
+                obj.innerHTML = `${val.toFixed(2)} <span class="currency">PLN</span>`;
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Rejestracja
+        danceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(danceForm);
+            const newSubmission = {
+                id: Date.now(),
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                active: true, // Domyślnie nowe zgłoszenie jest aktywne
+                date: new Date().toLocaleString()
+            };
+
+            submissions.push(newSubmission);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions));
+            
+            alert('Dziękujemy! Twoje zgłoszenie zostało wysłane.');
+            danceForm.reset();
+            renderPrice();
+        });
+
+        // --- PANEL ADMINA ---
+
+        // Tukanie w logo (3 razy w 2 sekundy)
+        logo.addEventListener('click', () => {
+            const now = Date.now();
+            if (now - lastClickTime < 2000) {
+                logoClicks++;
+            } else {
+                logoClicks = 1;
+            }
+            lastClickTime = now;
+
+            if (logoClicks >= 3) {
+                adminModal.style.display = 'flex';
+                logoClicks = 0; // reset
+            }
+        });
+
+        closeModal.addEventListener('click', () => {
+            adminModal.style.display = 'none';
+            // Reset widoku do logowania przy zamknięciu
+            loginContainer.style.display = 'block';
+            adminDashboard.style.display = 'none';
+        });
+
+        // Logowanie admina
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value;
+            const pass = document.getElementById('admin-pass').value;
+
+            if (email === SECRET_CREDS.email && pass === SECRET_CREDS.pass) {
+                loginContainer.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                renderAdminTable();
+            } else {
+                alert('Niepoprawne dane logowania.');
+            }
+        });
+
+        // Tabela w adminie
+        function renderAdminTable() {
+            submissionsTbody.innerHTML = '';
+            submissions.forEach(sub => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><small>${sub.date}</small></td>
+                    <td><strong>${sub.firstName} ${sub.lastName}</strong></td>
+                    <td>
+                        <div style="font-size: 0.8rem; color: #555;">
+                            📞 ${sub.phone}<br>
+                            ✉️ ${sub.email}
+                        </div>
+                    </td>
+                    <td>
+                        <label class="switch">
+                            <input type="checkbox" ${sub.active ? 'checked' : ''} onchange="toggleStatus(${sub.id})">
+                            <span class="slider"></span>
+                        </label>
+                    </td>
+                `;
+                submissionsTbody.appendChild(tr);
+            });
+        }
+
+        // Czyszczenie listy - 2-krokowa weryfikacja
+        let clearConfirming = false;
+        let clearTimer = null;
+        const clearBtn = document.getElementById('clear-all-btn');
+
+        clearBtn.addEventListener('click', () => {
+            if (!clearConfirming) {
+                clearConfirming = true;
+                clearBtn.innerText = 'POTWIERDŹ USUNIĘCIE';
+                clearBtn.style.background = '#000';
+                
+                // Automatyczne anulowanie po 4 sekundach
+                if (clearTimer) clearTimeout(clearTimer);
+                clearTimer = setTimeout(() => {
+                    clearConfirming = false;
+                    clearBtn.innerText = 'WYCZYŚĆ LISTĘ';
+                    clearBtn.style.background = '#e74c3c';
+                }, 4000);
+            } else {
+                // Czyszczenie - mutujemy globalną tablicę
+                if (clearTimer) clearTimeout(clearTimer);
+                
+                submissions.splice(0, submissions.length); // Mutacja tablicy
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+                
+                // Odświeżenie wszystkiego
+                renderAdminTable();
+                renderPrice();
+                
+                clearConfirming = false;
+                clearBtn.innerText = 'LISTA WYCZYSZCZONA';
+                clearBtn.style.background = '#27ae60';
+                
+                setTimeout(() => {
+                    clearBtn.innerText = 'WYCZYŚĆ LISTĘ';
+                    clearBtn.style.background = '#e74c3c';
+                }, 2000);
+            }
+        });
+
+        // Globalna funkcja dla toggle (wymagana bo wywoływana z inline HTML)
+        window.toggleStatus = (id) => {
+            submissions = submissions.map(s => {
+                if (s.id === id) return { ...s, active: !s.active };
+                return s;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions));
+            renderPrice();
+        };
+
+        // --- ANIMACJE I EFEKTY ---
+
+        // Scroll reveal logic
+        const revealOnScroll = () => {
+            const elements = document.querySelectorAll('.hero-title, .hero-subtitle, .btn-gold, #price-section, #registration, .img-1, .img-2');
+            
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                
+                if (isVisible) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0) scale(1)';
+                }
+            });
+        };
+
+        // Hero specific reveal
+        window.addEventListener('load', () => {
+            // Natychmiastowe ujawnienie hero
+            document.querySelector('.hero-title').style.opacity = '1';
+            document.querySelector('.hero-title').style.transform = 'translateY(0)';
+            document.querySelector('.hero-subtitle').style.opacity = '1';
+            document.querySelector('.hero-subtitle').style.transform = 'translateY(0)';
+            document.querySelector('.btn-gold').style.opacity = '1';
+            
+            // Zdjęcia z opóźnieniem
+            setTimeout(() => {
+                document.querySelector('.img-1').style.opacity = '1';
+                document.querySelector('.img-1').style.transform = 'scale(1)';
+            }, 300);
+            setTimeout(() => {
+                document.querySelector('.img-2').style.opacity = '1';
+                document.querySelector('.img-2').style.transform = 'scale(1)';
+            }, 600);
+
+            revealOnScroll();
+            renderPrice();
+        });
+
+        window.addEventListener('scroll', () => {
+            revealOnScroll();
+            
+            // Navbar effect
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+    </script>
+</body>
+</html>
